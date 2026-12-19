@@ -16,8 +16,11 @@ LINE = (
 
 
 def main() -> None:
+    # Gate check, mirrored locally so a bad edit fails here first:
+    # one English line, 1-160 characters, no embedded newline.
     assert 1 <= len(LINE) <= 160, len(LINE)
     assert "\n" not in LINE
+    assert LINE.startswith("Gary,"), LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
